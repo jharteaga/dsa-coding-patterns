@@ -1,14 +1,20 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { RegionCode } from '../components/Code';
 import { DifficultyPill, ProblemView } from '../components/ProblemView';
 import { inline, Paras } from '../components/Prose';
 import { patterns, patternsById } from '../content/registry';
 import { ROUTE } from '../content/route';
-import { useT } from '../state';
+import { useApp, useT } from '../state';
 
 export default function PatternPage() {
   const { t, tx } = useT();
+  const { markVisited } = useApp();
   const { patternId = '', problemId } = useParams();
+  useEffect(() => {
+    if (patternsById[patternId]) markVisited(patternId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [patternId]);
   const pattern = patternsById[patternId];
   if (!pattern) return <p>{t.pattern.notFound}</p>;
   const problem = pattern.problems.find((p) => p.id === problemId) ?? pattern.problems[0];

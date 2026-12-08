@@ -28,6 +28,10 @@ type State = {
   setLocale: (l: Locale) => void;
   dark: boolean;
   setDark: (d: boolean) => void;
+  /** ids of patterns the learner has opened (kept in localStorage only; there are no accounts) */
+  visited: string[];
+  markVisited: (id: string) => void;
+  clearVisited: () => void;
 };
 const Ctx = createContext<State>(null!);
 
@@ -36,6 +40,25 @@ export function AppState({ children }: { children: ReactNode }) {
   // English unless the user picked Spanish; the browser language is deliberately ignored.
   const [locale, setLocaleState] = useState<Locale>(() => (read('locale') === 'es' ? 'es' : 'en'));
   const [dark, setDarkState] = useState(() => document.documentElement.classList.contains('dark'));
+  const [visited, setVisited] = useState<string[]>(() => {
+    try {
+      const v = JSON.parse(read('visited') ?? '[]');
+      return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+    } catch {
+      return [];
+    }
+  });
+  const markVisited = (id: string) =>
+    setVisited((cur) => {
+      if (cur.includes(id)) return cur;
+      const next = [...cur, id];
+      write('visited', JSON.stringify(next));
+      return next;
+    });
+  const clearVisited = () => {
+    write('visited', '[]');
+    setVisited([]);
+  };
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
   }, [dark]);
@@ -52,6 +75,9 @@ export function AppState({ children }: { children: ReactNode }) {
         setLocale: (l) => (write('locale', l), setLocaleState(l)),
         dark,
         setDark: (d) => (write('theme', d ? 'dark' : 'light'), setDarkState(d)),
+        visited,
+        markVisited,
+        clearVisited,
       }}
     >
       {children}

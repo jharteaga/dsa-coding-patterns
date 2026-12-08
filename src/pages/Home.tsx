@@ -3,10 +3,18 @@ import { Link } from 'react-router-dom';
 import { inline } from '../components/Prose';
 import { byGroup, patterns, patternsById } from '../content/registry';
 import { ROUTE } from '../content/route';
-import { useT } from '../state';
+import Check from '../components/Check';
+import HomeDemo from '../components/HomeDemo';
+import { useApp, useT } from '../state';
 
 export default function Home() {
   const { t, tx } = useT();
+  const { visited, clearVisited } = useApp();
+  const seen = (id: string) => visited.includes(id);
+  // after the furthest route step already opened, the next unopened step; otherwise the first unopened one
+  const lastSeen = Math.max(-1, ...ROUTE.map((id, i) => (seen(id) ? i : -1)));
+  const nextId = ROUTE.find((id, i) => i > lastSeen && !seen(id)) ?? ROUTE.find((id) => !seen(id));
+  const started = ROUTE.some(seen);
   const [q, setQ] = useState('');
   const [view, setView] = useState<'start' | 'all'>('start');
   const needle = q.trim().toLowerCase();
@@ -26,10 +34,18 @@ export default function Home() {
   return (
     <div>
       <h1 className="text-3xl font-extrabold tracking-tight">{t.home.h1}</h1>
-      <p className="mt-2 max-w-3xl leading-relaxed text-(--ink-2)">
+      <p className="mt-2 max-w-[60ch] leading-relaxed text-(--ink-2)">
         {inline(t.home.intro(patterns.length, problems))}
       </p>
-      <div className="mt-5 max-w-xl">
+      {!needle && (
+        <Link
+          to={nextId ? `/pattern/${nextId}` : '/quiz'}
+          className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-indigo-600 px-5 text-base font-bold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+        >
+          {nextId ? `${started ? t.home.continueWith : t.home.startWith} ${tx(patternsById[nextId].title)}` : t.home.routeDoneBtn}
+        </Link>
+      )}
+      <div className="mt-6 max-w-xl">
         <label htmlFor="home-search" className="sr-only">
           {t.home.search}
         </label>
@@ -62,11 +78,8 @@ export default function Home() {
             </button>
           )}
         </div>
-        <p id="home-search-hint" className="mt-1.5 text-xs text-(--ink-2)">
-          {t.home.searchHint}
-        </p>
-        <p className="sr-only" role="status" aria-live="polite">
-          {needle ? (total ? t.home.results(total) : t.home.noMatch(q.trim())) : ''}
+        <p id="home-search-hint" role="status" aria-live="polite" className="mt-1.5 text-xs text-(--ink-2)">
+          {needle ? t.home.results(total) : t.home.searchHint}
         </p>
       </div>
       {needle && !total && (
@@ -108,15 +121,9 @@ export default function Home() {
           ))}
         </div>
       )}
-      {!needle && view === 'start' && (
+      {!needle && (
         <div id="home-panel-start" role="tabpanel" aria-labelledby="home-tab-start" className={`mt-6 ${view === 'start' ? '' : 'hidden lg:block'}`}>
-          <Link
-            to={`/pattern/${ROUTE[0]}`}
-            className="inline-flex min-h-12 items-center rounded-lg bg-indigo-600 px-5 text-base font-bold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
-          >
-            {t.home.startWith} {tx(patternsById[ROUTE[0]].title)}
-          </Link>
-          <h2 className="mt-9 text-lg font-bold">{t.home.routeTitle}</h2>
+          <h2 className="text-lg font-bold">{t.home.routeTitle}</h2>
           <p className="mt-1 text-sm text-(--ink-2)">{t.home.routeHint}</p>
           <ol className="mt-3 max-w-2xl divide-y divide-(--line) rounded-xl border border-(--line) bg-(--surface)">
             {ROUTE.map((id, i) => {
@@ -124,11 +131,14 @@ export default function Home() {
               return (
                 <li key={id}>
                   <Link to={`/pattern/${id}`} className="flex gap-4 p-4 hover:bg-(--page) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-500">
-                    <span aria-hidden="true" className="mono w-5 shrink-0 pt-0.5 text-right text-sm font-bold text-indigo-600 dark:text-indigo-400">
-                      {i + 1}
+                    <span aria-hidden="true" className="mono flex w-5 shrink-0 justify-end pt-0.5 text-sm font-bold text-indigo-600 dark:text-indigo-400">
+                      {seen(id) ? <Check size={14} /> : i + 1}
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-bold">{tx(p.title)}</span>
+                      <span className="block font-bold">
+                        {tx(p.title)}
+                        {seen(id) && <span className="sr-only"> ({t.home.visited})</span>}
+                      </span>
                       <span className="mt-0.5 block text-sm leading-snug text-(--ink-2)">{inline(tx(p.tagline))}</span>
                     </span>
                   </Link>
@@ -136,6 +146,7 @@ export default function Home() {
               );
             })}
           </ol>
+          <HomeDemo />
           <h2 className="mt-9 text-sm font-extrabold tracking-wider text-(--ink-2) uppercase">{t.home.alsoTitle}</h2>
           <div className="mt-2 flex max-w-2xl flex-col gap-1 text-sm font-medium sm:flex-row sm:flex-wrap sm:gap-x-6">
             <Link to="/big-o" className="flex min-h-11 items-center text-indigo-600 underline-offset-4 hover:underline dark:text-indigo-400">
@@ -144,6 +155,15 @@ export default function Home() {
             <Link to="/quiz" className="flex min-h-11 items-center text-indigo-600 underline-offset-4 hover:underline dark:text-indigo-400">
               {t.home.quiz}
             </Link>
+            {visited.length > 0 && (
+              <button
+                type="button"
+                onClick={clearVisited}
+                className="flex min-h-11 items-center text-left text-(--ink-2) underline-offset-4 hover:underline sm:ml-auto"
+              >
+                {t.home.clearVisited}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setView('all')}
