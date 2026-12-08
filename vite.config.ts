@@ -3,30 +3,30 @@ import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import fs from 'node:fs/promises';
-import tsBlankSpace from 'ts-blank-space';
 import * as prettier from 'prettier';
 
 // ---------------------------------------------------------------------------
 // `import code from './problem.ts?code'`
 // Reads the `// #region <name>` blocks of problem.ts (and of problem.cs next to
-// it) and returns display-ready source for TypeScript, JavaScript and C#.
-// JavaScript is generated from the TypeScript by erasing the types, so the two
-// can never drift apart. Trailing `// @step` comments are removed and turned
+// it, and of problem.py) and returns display-ready source for Python, TypeScript
+// and C#. Only the TypeScript is executed; Python and C# are display-only.
+// Trailing `// @step` (`# @step` in Python) comments are removed and turned
 // into a step -> line-numbers map used by the animation player.
 // ---------------------------------------------------------------------------
 type Block = { code: string; steps: Record<string, number[]> };
 
-function regions(src: string): Record<string, string> {
+function regions(src: string, c = '//'): Record<string, string> {
   const out: Record<string, string> = {};
-  const re = /^[ \t]*\/\/ ?#region (\S+)[^\n]*\n([\s\S]*?)^[ \t]*\/\/ ?#endregion/gm;
+  const re = new RegExp(`^[ \\t]*${c} ?#region (\\S+)[^\\n]*\\n([\\s\\S]*?)^[ \\t]*${c} ?#endregion`, 'gm');
   for (const m of src.matchAll(re)) out[m[1]] = m[2].replace(/^export /gm, '').trimEnd();
   return out;
 }
 
-function extractSteps(code: string): Block {
+function extractSteps(code: string, c = '//'): Block {
+  const marker = new RegExp(`\\s*${c} @([\\w-]+)\\s*$`);
   const steps: Record<string, number[]> = {};
   const lines = code.split('\n').map((line, i) => {
-    const m = line.match(/\s*\/\/ @([\w-]+)\s*$/);
+    const m = line.match(marker);
     if (!m) return line;
     (steps[m[1]] ??= []).push(i);
     return line.slice(0, m.index);
@@ -44,17 +44,19 @@ function codePlugin(): Plugin {
       if (!id.endsWith('?code')) return;
       const file = id.slice(0, -'?code'.length);
       const csFile = file.replace(/\.ts$/, '.cs');
+      const pyFile = file.replace(/\.ts$/, '.py');
       this.addWatchFile(file);
       this.addWatchFile(csFile);
+      this.addWatchFile(pyFile);
       const tsSrc = regions(await fs.readFile(file, 'utf8'));
       const csSrc = regions(await fs.readFile(csFile, 'utf8').catch(() => ''));
-      const out: Record<'ts' | 'js' | 'cs', Record<string, Block>> = { ts: {}, js: {}, cs: {} };
+      const pySrc = regions(await fs.readFile(pyFile, 'utf8').catch(() => ''), '#');
+      const out: Record<'ts' | 'py' | 'cs', Record<string, Block>> = { ts: {}, py: {}, cs: {} };
       for (const [name, code] of Object.entries(tsSrc)) {
         const ts = await prettier.format(code, { ...fmt, parser: 'typescript' });
-        const js = await prettier.format(tsBlankSpace(code), { ...fmt, parser: 'babel' });
         out.ts[name] = extractSteps(ts.trimEnd());
-        out.js[name] = extractSteps(js.trimEnd());
       }
+      for (const [name, code] of Object.entries(pySrc)) out.py[name] = extractSteps(code, '#');
       for (const [name, code] of Object.entries(csSrc)) out.cs[name] = extractSteps(code);
       return `export default ${JSON.stringify(out)}`;
     },

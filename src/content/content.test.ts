@@ -17,7 +17,7 @@ for (const pattern of patterns) {
             for (const c of p.cases) expect({ case: en(c.name), got: runOnce(p, ap, c.args) }).toEqual({ case: en(c.name), got: c.expected });
           });
           it(`${en(ap.label)}: has source in all three languages`, () => {
-            for (const lang of ['ts', 'js', 'cs'] as const) expect(p.code[lang][ap.id]?.code.length ?? 0, `${lang} ${ap.id}`).toBeGreaterThan(10);
+            for (const lang of ['ts', 'py', 'cs'] as const) expect(p.code[lang][ap.id]?.code.length ?? 0, `${lang} ${ap.id}`).toBeGreaterThan(10);
           });
         }
         if (p.bench) {
@@ -37,7 +37,7 @@ for (const pattern of patterns) {
             for (const [id, trace] of Object.entries(p.demo!.traces)) {
               const frames = trace(...structuredClone(args));
               expect(frames.length).toBeGreaterThan(1);
-              for (const lang of ['ts', 'js', 'cs'] as const)
+              for (const lang of ['ts', 'py', 'cs'] as const)
                 for (const f of frames) if (f.step) expect(Object.keys(p.code[lang][id].steps), `${lang} ${id}`).toContain(f.step);
             }
           });

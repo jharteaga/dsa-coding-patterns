@@ -93,7 +93,7 @@ export function list(
 import type { CodeBundle } from '../types';
 export const mergeCode = (...bundles: CodeBundle[]): CodeBundle => ({
   ts: Object.assign({}, ...bundles.map((b) => b.ts)),
-  js: Object.assign({}, ...bundles.map((b) => b.js)),
+  py: Object.assign({}, ...bundles.map((b) => b.py)),
   cs: Object.assign({}, ...bundles.map((b) => b.cs)),
 });
 

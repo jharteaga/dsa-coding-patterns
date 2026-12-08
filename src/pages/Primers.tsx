@@ -225,8 +225,8 @@ export function BigOPage() {
             es: '**Dos llamadas recursivas por llamada**, cada una sobre un problema apenas más pequeño, es O(2ⁿ). Cada nivel del árbol de llamadas se duplica.',
           },
           {
-            en: '**Hidden loops count.** `array.includes(x)`, `indexOf`, `shift()`, `splice`, string concatenation in a loop, and C#’s `List.Contains` / `RemoveAt(0)` are all O(n) each. Put one inside a loop and you have O(n²) without seeing two loops.',
-            es: '**Los bucles ocultos cuentan.** `array.includes(x)`, `indexOf`, `shift()`, `splice`, concatenar cadenas en un bucle, y `List.Contains` / `RemoveAt(0)` de C# son O(n) cada uno. Mete uno dentro de un bucle y tendrás O(n²) sin ver dos bucles.',
+            en: '**Hidden loops count.** `array.includes(x)`, `indexOf`, `shift()`, `splice`, string concatenation in a loop, Python’s `x in list` / `list.pop(0)`, and C#’s `List.Contains` / `RemoveAt(0)` are all O(n) each. Put one inside a loop and you have O(n²) without seeing two loops.',
+            es: '**Los bucles ocultos cuentan.** `array.includes(x)`, `indexOf`, `shift()`, `splice`, concatenar cadenas en un bucle, `x in list` / `list.pop(0)` de Python, y `List.Contains` / `RemoveAt(0)` de C# son O(n) cada uno. Mete uno dentro de un bucle y tendrás O(n²) sin ver dos bucles.',
           },
         ]}
       />

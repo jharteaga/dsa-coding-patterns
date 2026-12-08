@@ -37,7 +37,7 @@ int[] FindRedundantDfs(int[][] edges)
 // #region unionfind
 int[] FindRedundant(int[][] edges)
 {
-    int n = edges.Length;
+    int n = edges.Length == 0 ? 0 : edges.Max(e => Math.Max(e[0], e[1])); // nodes are numbered 1..n
     int[] parent = Enumerable.Range(0, n + 1).ToArray(); // each node is its own group
     int[] size = Enumerable.Repeat(1, n + 1).ToArray();
 

@@ -37,7 +37,7 @@ export function findRedundantDfs(edges: number[][]): number[] {
 
 // #region unionfind
 export function findRedundant(edges: number[][]): number[] {
-  const n = edges.length;
+  const n = Math.max(0, ...edges.flat()); // nodes are numbered 1..n
   const parent = Array.from({ length: n + 1 }, (_, i) => i); // each node is its own group
   const size = new Array<number>(n + 1).fill(1);
 
@@ -69,7 +69,7 @@ export function findRedundant(edges: number[][]): number[] {
 
 function trace(edges: number[][]) {
   const t = new Tracer();
-  const n = edges.length;
+  const n = Math.max(0, ...edges.flat());
   const parent = Array.from({ length: n + 1 }, (_, i) => i);
   const size = new Array<number>(n + 1).fill(1);
   const find = (x: number) => {

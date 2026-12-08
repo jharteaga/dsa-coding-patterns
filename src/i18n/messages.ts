@@ -43,7 +43,7 @@ const en = {
   home: {
     h1: 'Learn the patterns, not the problems',
     intro: (patterns: number, problems: number) =>
-      `Almost every coding-interview question is a variation of a few dozen ideas. Learn to **recognise the pattern**, then derive the solution. ${patterns} patterns, ${problems} worked problems, in JavaScript, TypeScript and C#.`,
+      `Almost every coding-interview question is a variation of a few dozen ideas. Learn to **recognise the pattern**, then derive the solution. ${patterns} patterns, ${problems} worked problems, in Python, TypeScript and C#.`,
     bigO: 'New to Big O? Read the primer',
     quiz: 'Test yourself: which pattern is it?',
     demoTitle: 'A preview of the animations',
@@ -217,7 +217,7 @@ const es: Messages = {
   home: {
     h1: 'Aprende los patrones, no los problemas',
     intro: (patterns, problems) =>
-      `Casi todas las preguntas de entrevistas de programación son variaciones de unas pocas docenas de ideas. Aprende a **reconocer el patrón** y deduce la solución. ${patterns} patrones, ${problems} problemas resueltos, en JavaScript, TypeScript y C#.`,
+      `Casi todas las preguntas de entrevistas de programación son variaciones de unas pocas docenas de ideas. Aprende a **reconocer el patrón** y deduce la solución. ${patterns} patrones, ${problems} problemas resueltos, en Python, TypeScript y C#.`,
     bigO: '¿Nuevo en Big O? Lee la introducción',
     quiz: 'Ponte a prueba: ¿qué patrón es?',
     demoTitle: 'Un adelanto de las animaciones',

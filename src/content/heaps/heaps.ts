@@ -5,8 +5,8 @@ import { kthLargestProblem } from './kth-largest';
 import { medianStream } from './median-stream';
 
 const helper = { title: {
-    en: 'Show the Heap helper used by the JavaScript / TypeScript solutions (C#: built-in PriorityQueue)',
-    es: 'Mostrar el helper Heap que usan las soluciones de JavaScript / TypeScript (C#: PriorityQueue integrada)',
+    en: 'Show the Heap helper used by the TypeScript solutions (Python: heapq, C#: built-in PriorityQueue)',
+    es: 'Mostrar el helper Heap que usan las soluciones de TypeScript (Python: heapq, C#: PriorityQueue integrada)',
   }, code: heapCode, region: 'heap' };
 
 export const topK: Pattern = {

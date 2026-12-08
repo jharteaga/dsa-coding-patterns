@@ -1,9 +1,9 @@
 import type { L, Text } from './i18n/text';
 export type { L, Text } from './i18n/text';
 
-export type Lang = 'js' | 'ts' | 'cs';
+export type Lang = 'py' | 'ts' | 'cs';
 export const LANGS: { id: Lang; label: string }[] = [
-  { id: 'js', label: 'JavaScript' },
+  { id: 'py', label: 'Python' },
   { id: 'ts', label: 'TypeScript' },
   { id: 'cs', label: 'C#' },
 ];

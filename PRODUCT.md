@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Developers preparing for coding interviews. They are studying alone, often in short sessions, and want to recognise which pattern a new problem is a disguise of instead of memorising individual solutions. They work in JavaScript, TypeScript or C#.
+Developers preparing for coding interviews. They are studying alone, often in short sessions, and want to recognise which pattern a new problem is a disguise of instead of memorising individual solutions. They work in Python, TypeScript or C#.
 
 ## Product Purpose
 
@@ -16,7 +16,7 @@ DSA Patterns teaches the patterns behind data-structure and algorithm problems (
 
 ## Positioning
 
-Pattern-first teaching with live evidence: step-by-step animations show the data changing as the algorithm runs, every solution is run against real test cases, and in-browser timings show brute force and optimal diverging as input grows. Code is shown in JavaScript, TypeScript and C#.
+Pattern-first teaching with live evidence: step-by-step animations show the data changing as the algorithm runs, every solution is run against real test cases, and in-browser timings show brute force and optimal diverging as input grows. Code is shown in Python (the default), TypeScript and C#.
 
 ## Capabilities and Constraints
 
@@ -36,7 +36,7 @@ Real content only: the problems, solutions, test cases and timings in `src/`. Pr
 2. Show, don't assert: animations, test results and timings are the proof.
 3. Same path every time: the recognise, brute force, insight, optimal structure stays predictable.
 4. Free and frictionless: no sign-up, no gating.
-5. Language-neutral: JS, TS and C# are equal citizens.
+5. Language-neutral: Python, TS and C# are equal citizens.
 
 ## Accessibility & Inclusion
 

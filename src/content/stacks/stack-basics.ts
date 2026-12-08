@@ -26,8 +26,8 @@ export const stackBasics: Pattern = {
       es: 'Una pila es un montón de platos: agregas arriba y tomas de arriba. Lo último que dejas es lo primero que levantas — **L**ast **I**n, **F**irst **O**ut (último en entrar, primero en salir).',
     },
     {
-      en: 'It has three operations, all O(1): `push` (put on top), `pop` (take off the top), `peek`/`top` (look at the top without removing). In JavaScript an array is a stack if you only use `push` and `pop`. C# has `Stack<T>`.',
-      es: 'Tiene tres operaciones, todas O(1): `push` (poner arriba), `pop` (quitar de arriba), `peek`/`top` (mirar la cima sin quitarla). En JavaScript un arreglo es una pila si solo usas `push` y `pop`. C# tiene `Stack<T>`.',
+      en: 'It has three operations, all O(1): `push` (put on top), `pop` (take off the top), `peek`/`top` (look at the top without removing). In Python a `list` (and in JavaScript an array) is a stack if you only use `append`/`push` and `pop`. C# has `Stack<T>`.',
+      es: 'Tiene tres operaciones, todas O(1): `push` (poner arriba), `pop` (quitar de arriba), `peek`/`top` (mirar la cima sin quitarla). En Python una `list` (y en JavaScript un arreglo) es una pila si solo usas `append`/`push` y `pop`. C# tiene `Stack<T>`.',
     },
     {
       en: 'Reach for a stack when the element you need next is always the **most recent unfinished one**. In `{[()]}` the `)` must close the `(` — the latest opener — not the `{` that came first.',

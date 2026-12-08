@@ -8,11 +8,11 @@ let highlighter: Promise<HighlighterCore> | null = null;
 const getHighlighter = () =>
   (highlighter ??= createHighlighterCore({
     themes: [import('shiki/themes/github-light.mjs'), import('shiki/themes/github-dark.mjs')],
-    langs: [import('shiki/langs/javascript.mjs'), import('shiki/langs/typescript.mjs'), import('shiki/langs/csharp.mjs')],
+    langs: [import('shiki/langs/python.mjs'), import('shiki/langs/typescript.mjs'), import('shiki/langs/csharp.mjs')],
     engine: createJavaScriptRegexEngine(),
   }));
 
-const GRAMMAR: Record<Lang, string> = { js: 'javascript', ts: 'typescript', cs: 'csharp' };
+const GRAMMAR: Record<Lang, string> = { py: 'python', ts: 'typescript', cs: 'csharp' };
 type Tok = { content: string; l?: string; d?: string };
 
 function useTokens(code: string, lang: Lang): Tok[][] {

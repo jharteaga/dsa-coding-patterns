@@ -35,12 +35,12 @@ export const queueBasics: Pattern = {
       es: 'Una cola es la fila de una tienda: la gente se forma atrás y se le atiende por el frente. Quien llegó primero sale primero: **F**irst **I**n, **F**irst **O**ut (primero en entrar, primero en salir).',
     },
     {
-      en: 'Two operations, both meant to be O(1): `enqueue` (add at the back) and `dequeue` (remove from the front). C# has `Queue<T>`.',
-      es: 'Dos operaciones, ambas pensadas para ser O(1): `enqueue` (agregar al final) y `dequeue` (quitar del frente). C# tiene `Queue<T>`.',
+      en: 'Two operations, both meant to be O(1): `enqueue` (add at the back) and `dequeue` (remove from the front). Python has `collections.deque`, C# has `Queue<T>`.',
+      es: 'Dos operaciones, ambas pensadas para ser O(1): `enqueue` (agregar al final) y `dequeue` (quitar del frente). Python tiene `collections.deque`, C# tiene `Queue<T>`.',
     },
     {
-      en: '**JavaScript trap:** arrays have `push` (back, O(1)) and `shift` (front) — but `shift` has to slide every remaining element one slot left, so it is O(n). Using `shift` inside a loop can quietly turn an O(n) algorithm into O(n²). The usual fixes: keep a `head` index and just advance it, or use the "next level" list trick from BFS, or a ring buffer (next pattern).',
-      es: '**Trampa de JavaScript:** los arreglos tienen `push` (al final, O(1)) y `shift` (al frente), pero `shift` tiene que correr cada elemento restante una casilla a la izquierda, así que es O(n). Usar `shift` dentro de un ciclo puede convertir silenciosamente un algoritmo O(n) en O(n²). Las soluciones habituales: guarda un índice `head` y simplemente avánzalo, usa el truco de la lista del "siguiente nivel" de BFS, o un búfer circular (siguiente patrón).',
+      en: '**Array trap (JavaScript, and Python\'s `list.pop(0)`):** arrays have `push` (back, O(1)) and `shift` (front) — but `shift` has to slide every remaining element one slot left, so it is O(n). Using `shift` inside a loop can quietly turn an O(n) algorithm into O(n²). The usual fixes: keep a `head` index and just advance it, or use the "next level" list trick from BFS, or a ring buffer (next pattern).',
+      es: '**Trampa de los arreglos (JavaScript, y `list.pop(0)` de Python):** los arreglos tienen `push` (al final, O(1)) y `shift` (al frente), pero `shift` tiene que correr cada elemento restante una casilla a la izquierda, así que es O(n). Usar `shift` dentro de un ciclo puede convertir silenciosamente un algoritmo O(n) en O(n²). Las soluciones habituales: guarda un índice `head` y simplemente avánzalo, usa el truco de la lista del "siguiente nivel" de BFS, o un búfer circular (siguiente patrón).',
     },
     {
       en: 'Stack vs queue is the single difference between DFS and BFS: take the newest item next and you go deep; take the oldest and you go wide.',

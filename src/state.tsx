@@ -36,7 +36,7 @@ type State = {
 const Ctx = createContext<State>(null!);
 
 export function AppState({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => (['js', 'ts', 'cs'].includes(read('lang') ?? '') ? (read('lang') as Lang) : 'js'));
+  const [lang, setLangState] = useState<Lang>(() => (['py', 'ts', 'cs'].includes(read('lang') ?? '') ? (read('lang') as Lang) : 'py'));
   // English unless the user picked Spanish; the browser language is deliberately ignored.
   const [locale, setLocaleState] = useState<Locale>(() => (read('locale') === 'es' ? 'es' : 'en'));
   const [dark, setDarkState] = useState(() => document.documentElement.classList.contains('dark'));

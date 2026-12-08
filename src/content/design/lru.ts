@@ -197,8 +197,8 @@ export const lru: Problem = {
       },
     },
     { id: 'dll', label: { en: 'Hash map + doubly linked list', es: 'Mapa hash + lista doblemente enlazada' }, kind: 'optimal', fn: (c: number, o: string[], v: number[][]) => drive(new LRUCache(c), o, v), time: 'O(1) per operation', space: 'O(n)', note: {
-        en: 'Dummy head and tail nodes remove every "is this the first/last node?" special case. (In real JavaScript code you can lean on `Map` keeping insertion order; interviewers usually want to see the linked list.)',
-        es: 'Los nodos ficticios de cabeza y cola eliminan todo caso especial de "¿es este el primer/último nodo?". (En código JavaScript real puedes apoyarte en que `Map` conserva el orden de inserción; los entrevistadores suelen querer ver la lista enlazada.)',
+        en: 'Dummy head and tail nodes remove every "is this the first/last node?" special case. (In real code you can lean on a built-in ordered map — Python\'s `OrderedDict`, JavaScript\'s `Map`; interviewers usually want to see the linked list.)',
+        es: 'Los nodos ficticios de cabeza y cola eliminan todo caso especial de "¿es este el primer/último nodo?". (En código real puedes apoyarte en un mapa ordenado incluido en el lenguaje: `OrderedDict` en Python, `Map` en JavaScript; los entrevistadores suelen querer ver la lista enlazada.)',
       },
     },
   ],
