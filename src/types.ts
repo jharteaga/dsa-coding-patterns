@@ -143,16 +143,17 @@ export interface Pattern {
   related?: string[];
 }
 
+// Sidebar and catalogue order: roughly easiest to hardest, so beginners can read top to bottom.
 export const GROUPS = [
-  'Trees',
+  'Arrays',
+  'Strings',
   'Search',
   'Sorting',
-  'Arrays',
   'Matrix',
-  'Strings',
   'Stacks',
   'Queues',
   'Linked lists',
+  'Trees',
   'Heaps',
   'Graphs',
   'Data structure design',

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { byGroup } from "./content/registry";
+import { ROUTE } from "./content/route";
 import { BigOPage, TreeBasicsPage } from "./pages/Primers";
 import Home from "./pages/Home";
 import PatternPage from "./pages/PatternPage";
@@ -204,7 +205,7 @@ function TopBar() {
 function Sidebar() {
   const { t, tx } = useT();
   const link = ({ isActive }: { isActive: boolean }) =>
-    `block rounded-md px-2 py-1 text-[13px] ${isActive ? "bg-indigo-600 font-semibold text-white" : "text-(--ink) hover:bg-(--surface)"}`;
+    `flex items-center justify-between gap-2 rounded-md px-2 py-1 text-[13px] ${isActive ? "bg-indigo-600 font-semibold text-white" : "text-(--ink) hover:bg-(--surface)"}`;
   return (
     <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 overflow-y-auto py-4 pr-2 lg:block">
       {byGroup.map(([group, list]) => (
@@ -216,7 +217,23 @@ function Sidebar() {
           <div className="ml-2 border-l-2 border-(--line) pl-1.5">
             {list.map((p) => (
               <NavLink key={p.id} to={`/pattern/${p.id}`} className={link}>
-                {tx(p.title)}
+                {({ isActive }) => {
+                  const step = ROUTE.indexOf(p.id);
+                  return (
+                    <>
+                      <span className="min-w-0">{tx(p.title)}</span>
+                      {step >= 0 && (
+                        <span
+                          title={t.pattern.routeStep(step + 1, ROUTE.length)}
+                          className={`mono flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${isActive ? "bg-white/25 text-white" : "bg-indigo-600 text-white"}`}
+                        >
+                          <span className="sr-only">{t.pattern.routeStep(step + 1, ROUTE.length)}</span>
+                          <span aria-hidden="true">{step + 1}</span>
+                        </span>
+                      )}
+                    </>
+                  );
+                }}
               </NavLink>
             ))}
           </div>

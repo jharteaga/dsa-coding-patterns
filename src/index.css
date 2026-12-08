@@ -63,3 +63,8 @@ code, pre, .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monosp
 .dark .section-h { color: #5eead4; border-left-color: #2dd4bf; }
 .minor-h { color: #0f766e; }
 .dark .minor-h { color: #5eead4; }
+
+/* respect the reduced-motion preference: state changes stay instant, nothing slides or fades */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

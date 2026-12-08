@@ -3,6 +3,7 @@ import { RegionCode } from '../components/Code';
 import { DifficultyPill, ProblemView } from '../components/ProblemView';
 import { inline, Paras } from '../components/Prose';
 import { patterns, patternsById } from '../content/registry';
+import { ROUTE } from '../content/route';
 import { useT } from '../state';
 
 export default function PatternPage() {
@@ -14,8 +15,15 @@ export default function PatternPage() {
   const idx = patterns.indexOf(pattern);
   const prev = patterns[idx - 1];
   const next = patterns[idx + 1];
+  // on the suggested route, "previous" and "next" follow the route, not the catalogue order
+  const step = ROUTE.indexOf(pattern.id);
+  const routePrev = step > 0 ? patternsById[ROUTE[step - 1]] : undefined;
+  const routeNext = step >= 0 && step < ROUTE.length - 1 ? patternsById[ROUTE[step + 1]] : undefined;
+  const navLink = 'card flex flex-col gap-0.5 px-4 py-3 hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500';
+  const caption = 'text-xs font-medium text-(--ink-2)';
   return (
     <article className="max-w-[1150px]">
+      {step >= 0 && <div className="mb-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400">{t.pattern.routeStep(step + 1, ROUTE.length)}</div>}
       <div className="text-xs font-extrabold tracking-wider text-amber-700 uppercase dark:text-amber-400">{t.groups[pattern.group as keyof typeof t.groups]}</div>
       <h1 className="mt-1 text-3xl font-extrabold tracking-tight">{tx(pattern.title)}</h1>
       <p className="mt-1 text-lg text-(--ink-2)">{inline(tx(pattern.tagline))}</p>
@@ -87,20 +95,48 @@ export default function PatternPage() {
         <ProblemView key={problem.id} problem={problem} />
       </div>
 
-      <div className="mt-12 flex justify-between gap-3 text-sm">
-        {prev ? (
-          <Link to={`/pattern/${prev.id}`} className="card px-3 py-2 hover:border-indigo-500">
-            ← {tx(prev.title)}
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next && (
-          <Link to={`/pattern/${next.id}`} className="card px-3 py-2 hover:border-indigo-500">
-            {tx(next.title)} →
-          </Link>
-        )}
-      </div>
+      {step >= 0 ? (
+        <nav className="mt-12" aria-label={t.pattern.routeStep(step + 1, ROUTE.length)}>
+          <div className="flex flex-col justify-between gap-3 text-sm sm:flex-row">
+            {routePrev ? (
+              <Link to={`/pattern/${routePrev.id}`} className={navLink}>
+                <span className={caption}>← {t.pattern.routePrev}</span>
+                <span className="font-bold">{tx(routePrev.title)}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {routeNext ? (
+              <Link to={`/pattern/${routeNext.id}`} className={`${navLink} sm:text-right`}>
+                <span className={caption}>{t.pattern.routeNext} →</span>
+                <span className="font-bold">{tx(routeNext.title)}</span>
+              </Link>
+            ) : (
+              <Link to="/quiz" className={`${navLink} sm:text-right`}>
+                <span className={caption}>{t.pattern.routeDone}</span>
+                <span className="font-bold">{t.pattern.routeQuiz} →</span>
+              </Link>
+            )}
+          </div>
+        </nav>
+      ) : (
+        <nav className="mt-12 flex justify-between gap-3 text-sm" aria-label="Pattern">
+          {prev ? (
+            <Link to={`/pattern/${prev.id}`} className={navLink}>
+              <span className={caption}>← {t.pattern.prevPattern}</span>
+              <span className="font-bold">{tx(prev.title)}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link to={`/pattern/${next.id}`} className={`${navLink} text-right`}>
+              <span className={caption}>{t.pattern.nextPattern} →</span>
+              <span className="font-bold">{tx(next.title)}</span>
+            </Link>
+          )}
+        </nav>
+      )}
     </article>
   );
 }
