@@ -1,26 +1,30 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T00:00:00Z",
+  "generatedAt": "2026-12-08T08:00:00Z",
   "title": "Design System: DSA Patterns",
   "extensions": {
     "colorMeta": {
       "action-indigo": { "role": "primary", "displayName": "Action Indigo", "canonical": "#4f46e5", "tonalRamp": ["#1e1b4b", "#312e81", "#3730a3", "#4338ca", "#4f46e5", "#6366f1", "#a5b4fc", "#e0e7ff"] },
       "topic-amber": { "role": "secondary", "displayName": "Topic Amber", "canonical": "#b45309", "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fcd34d", "#fef3c7"] },
       "section-teal": { "role": "tertiary", "displayName": "Section Teal", "canonical": "#0f766e", "tonalRamp": ["#042f2e", "#134e4a", "#115e59", "#0f766e", "#0d9488", "#14b8a6", "#5eead4", "#ccfbf1"] },
-      "page": { "role": "neutral", "displayName": "Page", "canonical": "#f6f6f4", "tonalRamp": ["#111113", "#1c1c1f", "#2e2e33", "#52525b", "#a1a1aa", "#e4e4e7", "#f6f6f4", "#ffffff"] }
+      "page": { "role": "neutral", "displayName": "Page", "canonical": "#f6f6f4", "tonalRamp": ["#111113", "#1c1c1f", "#2e2e33", "#52525b", "#a1a1aa", "#e4e4e7", "#f6f6f4", "#ffffff"] },
+      "edge": { "role": "neutral", "displayName": "Edge", "canonical": "#a1a1aa", "tonalRamp": ["#18181b", "#27272a", "#3f3f46", "#52525b", "#71717a", "#a1a1aa", "#d4d4d8", "#f4f4f5"] }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Page titles." },
+      "reading": { "displayName": "Reading", "purpose": "Long-form mental-model paragraphs on pattern pages." },
       "label": { "displayName": "Label", "purpose": "Uppercase amber group headings." },
-      "mono": { "displayName": "Mono", "purpose": "Code, array cells and visualizer values." }
+      "mono": { "displayName": "Mono", "purpose": "Code, array cells, visualizer values and route numbers." }
     },
     "shadows": [
       { "name": "hover-sm", "value": "0 1px 2px rgba(0,0,0,0.05)", "purpose": "Card hover only." }
     ],
     "motion": [
-      { "name": "tone-transition", "value": ".25s", "purpose": "Visualizer tone changes (background, border, colour, height)." }
+      { "name": "tone-transition", "value": ".25s", "purpose": "Visualizer tone changes (background, border, colour, height)." },
+      { "name": "reduced-motion", "value": "transition and animation durations collapse to ~0 under prefers-reduced-motion", "purpose": "Applied globally in index.css." }
     ],
     "breakpoints": [
+      { "name": "sm", "value": "640px" },
       { "name": "md", "value": "768px" },
       { "name": "lg", "value": "1024px" },
       { "name": "xl", "value": "1280px" }
@@ -28,28 +32,52 @@
   },
   "components": [
     {
+      "name": "Primary Start Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action on the home page: start or continue the route.",
+      "html": "<a class=\"ds-primary\">Start with Two Pointers</a>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;background:#4f46e5;color:#fff;font:700 16px system-ui,sans-serif}.ds-primary:hover{background:#4338ca}.ds-primary:focus-visible{outline:2px solid #6366f1;outline-offset:2px}"
+    },
+    {
       "name": "Nav Link (active)",
       "kind": "nav",
       "refersTo": "button-nav-active",
-      "description": "Active top-bar link.",
+      "description": "Active top-bar link or selected segment.",
       "html": "<a class=\"ds-nav ds-nav-active\">Patterns</a>",
       "css": ".ds-nav{display:inline-block;border-radius:6px;padding:4px 10px;font-size:14px;font-weight:500;color:#52525b;font-family:system-ui,sans-serif}.ds-nav:hover{background:#f6f6f4}.ds-nav-active{background:#4f46e5;color:#fff}.ds-nav-active:hover{background:#4f46e5}"
+    },
+    {
+      "name": "Route List",
+      "kind": "custom",
+      "refersTo": "route-list",
+      "description": "The four-step first route: mono indigo number, bold title, tagline, divided rows.",
+      "html": "<ol class=\"ds-route\"><li><span class=\"ds-n\">1</span><span><b>Two Pointers</b><br><small>Two indices walking through a sorted array.</small></span></li><li><span class=\"ds-n\">2</span><span><b>Hash Map &amp; Prefix Sum</b><br><small>Remember what you have already seen.</small></span></li></ol>",
+      "css": ".ds-route{list-style:none;margin:0;padding:0;width:320px;border:1px solid #e4e4e7;border-radius:12px;background:#fff;font-family:system-ui,sans-serif;color:#18181b}.ds-route li{display:flex;gap:16px;padding:16px}.ds-route li+li{border-top:1px solid #e4e4e7}.ds-n{width:20px;text-align:right;font:700 14px ui-monospace,Menlo,monospace;color:#4f46e5}.ds-route small{color:#52525b;font-size:14px}"
+    },
+    {
+      "name": "Route Badge",
+      "kind": "custom",
+      "refersTo": "route-badge",
+      "description": "Sidebar marker for a route pattern: a 20px indigo circle with a mono numeral.",
+      "html": "<span class=\"ds-badge\">2</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:#4f46e5;color:#fff;font:700 11px ui-monospace,Menlo,monospace}"
     },
     {
       "name": "Pattern Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "Home page card linking to a pattern.",
-      "html": "<div class=\"ds-card\"><div class=\"ds-card-t\">Two Pointers</div><div class=\"ds-card-s\">Walk inward from both ends.</div><span class=\"ds-chip\">Two Sum II ▶</span></div>",
-      "css": ".ds-card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:16px;font-family:system-ui,sans-serif;color:#18181b;transition:border-color .15s,box-shadow .15s;width:260px}.ds-card:hover{border-color:#6366f1;box-shadow:0 1px 2px rgba(0,0,0,.05)}.ds-card-t{font-weight:700}.ds-card-s{margin-top:4px;font-size:14px;color:#52525b}.ds-chip{display:inline-block;margin-top:12px;border-radius:9999px;background:#f6f6f4;padding:2px 8px;font-size:11px;color:#52525b}"
+      "description": "Catalogue card: title, tagline and a quiet problem-count footer.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-t\">Two Pointers</div><div class=\"ds-card-s\">Two indices walking through a sorted array replace a pair of nested loops.</div><div class=\"ds-card-f\">2 problems · 2 animated</div></div>",
+      "css": ".ds-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:16px;font-family:system-ui,sans-serif;color:#18181b;transition:border-color .15s,box-shadow .15s;width:260px}.ds-card:hover{border-color:#6366f1;box-shadow:0 1px 2px rgba(0,0,0,.05)}.ds-card-t{font-weight:700}.ds-card-s{margin-top:4px;font-size:14px;color:#52525b}.ds-card-f{margin-top:12px;font-size:12px;color:#52525b}"
     },
     {
       "name": "Search Input",
       "kind": "input",
       "refersTo": "input-search",
-      "description": "Home page search field.",
-      "html": "<input class=\"ds-input\" placeholder=\"Search patterns…\">",
-      "css": ".ds-input{width:260px;border:1px solid #e4e4e7;border-radius:8px;background:#fff;padding:8px 12px;font-size:14px;color:#18181b;font-family:system-ui,sans-serif}.ds-input:focus-visible{outline:2px solid #6366f1;outline-offset:1px}"
+      "description": "Home search field with hint line.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search patterns and problems\">",
+      "css": ".ds-input{width:260px;border:1px solid #e4e4e7;border-radius:8px;background:#fff;padding:8px 44px 8px 12px;font-size:14px;color:#18181b;font-family:system-ui,sans-serif}.ds-input::placeholder{color:#52525b}.ds-input:focus-visible{outline:2px solid #6366f1;outline-offset:1px}"
     },
     {
       "name": "Visualizer Box (active)",
@@ -61,30 +89,35 @@
   ],
   "narrative": {
     "northStar": "The Study Notebook",
-    "overview": "A calm, paper-like workspace where colour is reserved for meaning. Surfaces are quiet neutral zinc on a warm off-white page; hues appear only when they carry a job.",
+    "overview": "A calm, paper-like workspace where colour is reserved for meaning. Surfaces are quiet neutral zinc on a warm off-white page; hues appear only when they carry a job. A four-step first route runs through the home page, the sidebar badges and the pattern pages, and ends at the quiz.",
     "keyCharacteristics": [
       "One hue, one job: colour is semantic, never ornamental.",
       "Flat surfaces separated by 1px hairlines; depth is rare and state-driven.",
       "System font stack with a monospace voice for anything that is code or data.",
-      "Both themes share the same variable names; components never hard-code a theme."
+      "Both themes share the same variable names; components never hard-code a theme.",
+      "A single obvious next action on each screen."
     ],
     "rules": [
-      { "name": "The One Hue, One Job Rule", "body": "Indigo means action, amber means topic, teal means section, and visualizer tones keep one meaning across the whole app.", "section": "colors" },
+      { "name": "The One Hue, One Job Rule", "body": "Indigo means action or sequence, amber means topic, teal means section, and visualizer tones keep one meaning across the whole app.", "section": "colors" },
       { "name": "The Variable Surfaces Rule", "body": "Backgrounds, text and borders come from --surface, --page, --ink, --ink-2, --line.", "section": "colors" },
       { "name": "The Weight, Not Size Rule", "body": "Hierarchy comes from weight and colour; the scale stays small and tight.", "section": "typography" },
       { "name": "The Flat-Until-Touched Rule", "body": "Shadows appear only as a response to hover or overlay state, never at rest.", "section": "elevation" }
     ],
     "dos": [
       "Do take surfaces, text and borders from the CSS variables so both themes work automatically.",
-      "Do keep each hue to its one job (indigo = action, amber = topic, teal = section).",
+      "Do keep each hue to its one job (indigo = action or sequence, amber = topic, teal = section).",
       "Do reuse the tone-* classes for any new visualizer state instead of adding colours.",
-      "Do keep touch targets at 44px or larger on mobile."
+      "Do give each screen one obvious next action, in indigo.",
+      "Do keep touch targets at 44px or larger on mobile.",
+      "Do honour prefers-reduced-motion for anything that moves."
     ],
     "donts": [
       "Don't add decorative gradients, glows or resting shadows.",
-      "Don't introduce a second typeface; mono is reserved for code and data.",
+      "Don't introduce a second typeface; mono is reserved for code, data and numerals.",
       "Don't reuse indigo, amber or teal for unrelated meaning.",
-      "Don't hard-code light-only colours in components."
+      "Don't hard-code light-only colours in components.",
+      "Don't duplicate the catalogue on screens where the sidebar already shows it.",
+      "Don't use glyph characters as icons; draw them."
     ]
   }
 }
